@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Charade Chains of the Damned</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #1a0f0f 0%, #2d1810 50%, #1a0f0f 100%);
+            color: #d4af37;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(139, 69, 19, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(139, 0, 0, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.7; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #d4af37;
+            text-shadow: 
+                0 0 20px rgba(212, 175, 55, 0.6),
+                0 0 40px rgba(212, 175, 55, 0.4),
+                3px 3px 6px rgba(0, 0, 0, 0.9);
+            letter-spacing: 6px;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(212, 175, 55, 0.6), 0 0 40px rgba(212, 175, 55, 0.4), 3px 3px 6px #000; }
+            50% { text-shadow: 0 0 30px rgba(212, 175, 55, 0.8), 0 0 60px rgba(212, 175, 55, 0.6), 3px 3px 6px #000; }
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #b8924a;
+            margin-bottom: 50px;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        .intro-box {
+            background: linear-gradient(135deg, rgba(45, 24, 16, 0.8), rgba(26, 15, 15, 0.8));
+            border: 3px solid #8b6914;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 
+                0 0 30px rgba(212, 175, 55, 0.2),
+                inset 0 0 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .intro-text {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #d4af37;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+        }
+        
+        .chains-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .chain-card {
+            background: linear-gradient(135deg, rgba(20, 10, 10, 0.9), rgba(40, 20, 20, 0.8));
+            border: 3px solid #8b6914;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.6),
+                inset 0 0 40px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chain-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        
+        .chain-card:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .chain-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 
+                0 15px 40px rgba(212, 175, 55, 0.3),
+                inset 0 0 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .chain-number {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: #8b6914;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(139, 105, 20, 0.5);
+        }
+        
+        .chain-riddle {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #d4af37;
+            margin-bottom: 20px;
+            text-align: center;
+            font-style: italic;
+            min-height: 120px;
+        }
+        
+        .chain-input {
+            width: 100%;
+            padding: 12px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            background: rgba(20, 10, 10, 0.8);
+            border: 2px solid #8b6914;
+            border-radius: 8px;
+            color: #d4af37;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .chain-input:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .chain-input.correct {
+            border-color: #4CAF50;
+            background: rgba(76, 175, 80, 0.1);
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.5);
+        }
+        
+        .chain-input.incorrect {
+            border-color: #ff4444;
+            animation: shake 0.5s ease;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .chain-status {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 1.1rem;
+            min-height: 30px;
+        }
+        
+        .keyword-section {
+            background: linear-gradient(135deg, rgba(45, 24, 16, 0.9), rgba(26, 15, 15, 0.9));
+            border: 4px solid #8b6914;
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 50px;
+            box-shadow: 
+                0 0 50px rgba(212, 175, 55, 0.3),
+                inset 0 0 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .keyword-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+        
+        .keyword-display {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .keyword-letter {
+            width: 80px;
+            height: 80px;
+            background: rgba(20, 10, 10, 0.9);
+            border: 3px solid #8b6914;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #8b6914;
+            box-shadow: 
+                0 5px 15px rgba(0, 0, 0, 0.6),
+                inset 0 0 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+        }
+        
+        .keyword-letter.revealed {
+            color: #d4af37;
+            border-color: #d4af37;
+            box-shadow: 
+                0 5px 15px rgba(212, 175, 55, 0.4),
+                inset 0 0 20px rgba(212, 175, 55, 0.1);
+            animation: revealLetter 0.6s ease;
+        }
+        
+        @keyframes revealLetter {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(90deg); }
+            100% { transform: rotateY(0deg); }
+        }
+        
+        .cipher-section {
+            background: linear-gradient(135deg, rgba(60, 30, 30, 0.8), rgba(30, 15, 15, 0.8));
+            border: 3px solid #8b0000;
+            border-radius: 15px;
+            padding: 40px;
+            opacity: 0.3;
+            pointer-events: none;
+            transition: all 0.6s ease;
+        }
+        
+        .cipher-section.unlocked {
+            opacity: 1;
+            pointer-events: all;
+            border-color: #d4af37;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+        }
+        
+        .cipher-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .cipher-text {
+            font-family: 'Courier New', monospace;
+            font-size: 1.8rem;
+            color: #d4af37;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border: 2px solid #8b6914;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+        
+        .final-input {
+            width: 100%;
+            max-width: 600px;
+            display: block;
+            margin: 0 auto 30px;
+            padding: 15px 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            background: rgba(20, 10, 10, 0.9);
+            border: 2px solid #8b6914;
+            border-radius: 10px;
+            color: #d4af37;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .final-input:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .unlock-btn {
+            display: block;
+            margin: 0 auto;
+            padding: 15px 60px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #8b6914, #d4af37);
+            border: 3px solid #d4af37;
+            color: #1a0f0f;
+            border-radius: 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        .unlock-btn:hover {
+            background: linear-gradient(135deg, #d4af37, #f4cf67);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5);
+        }
+        
+        .message {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-top: 30px;
+            font-weight: 600;
+        }
+        
+        .success {
+            color: #4CAF50;
+            text-shadow: 0 0 20px rgba(76, 175, 80, 0.8);
+            animation: successPulse 1s ease infinite;
+        }
+        
+        @keyframes successPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .error {
+            color: #ff4444;
+            text-shadow: 0 0 20px rgba(255, 68, 68, 0.8);
+        }
+        
+        .victory-box {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(45, 24, 16, 0.9));
+            border: 3px solid #4CAF50;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 0 50px rgba(76, 175, 80, 0.5);
+            animation: victoryAppear 0.8s ease;
+        }
+        
+        @keyframes victoryAppear {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .victory-text {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #4CAF50;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .chains-container { grid-template-columns: 1fr; }
+            .keyword-letter { width: 60px; height: 60px; font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 THE CHARADE CHAINS 🔗</h1>
+        <p class="subtitle">Four Riddles, One Keyword, Final Cipher</p>
+        
+        <div class="intro-box">
+            <div class="intro-text">
+                Four whispers echo from the void.<br>
+                Each answer holds a fragment of power.<br>
+                Unite the fragments. Unlock what lies beyond.<br><br>
+                <em style="color: #8b0000;">The dead speak in riddles. Listen carefully.</em>
+            </div>
+        </div>
+        
+        <div class="chains-container">
+            <!-- Chain 1 -->
+            <div class="chain-card">
+                <div class="chain-number">I</div>
+                <div class="chain-riddle">
+                    "I consumed my kin,<br>
+                    flesh by flesh, sin by sin.<br>
+                    My hunger eternal,<br>
+                    my name infernal.<br><br>
+                    First letter of the Flesh-Eater's curse."
+                </div>
+                <input type="text" id="chain1" class="chain-input" maxlength="1" placeholder="?">
+                <div class="chain-status" id="status1"></div>
+            </div>
+            
+            <!-- Chain 2 -->
+            <div class="chain-card">
+                <div class="chain-number">II</div>
+                <div class="chain-riddle">
+                    "Names carved in stone,<br>
+                    damned souls, forever alone.<br>
+                    Count them well,<br>
+                    this number tells.<br><br>
+                    How many lie in eternal rest?"
+                </div>
+                <input type="text" id="chain2" class="chain-input" maxlength="1" placeholder="?">
+                <div class="chain-status" id="status2"></div>
+            </div>
+            
+            <!-- Chain 3 -->
+            <div class="chain-card">
+                <div class="chain-number">III</div>
+                <div class="chain-riddle">
+                    "I spoke the forbidden tongue,<br>
+                    words that should not be sung.<br>
+                    My curse: to speak forever more,<br>
+                    the language of the ancient lore.<br><br>
+                    First letter of the Vile One's name."
+                </div>
+                <input type="text" id="chain3" class="chain-input" maxlength="1" placeholder="?">
+                <div class="chain-status" id="status3"></div>
+            </div>
+            
+            <!-- Chain 4 -->
+            <div class="chain-card">
+                <div class="chain-number">IV</div>
+                <div class="chain-riddle">
+                    "Betrayed by beauty,<br>
+                    embraced by blades unseen.<br>
+                    Her wings of deception,<br>
+                    gentle and serene.<br><br>
+                    First letter of she who feeds on trust."
+                </div>
+                <input type="text" id="chain4" class="chain-input" maxlength="1" placeholder="?">
+                <div class="chain-status" id="status4"></div>
+            </div>
+        </div>
+        
+        <div class="keyword-section">
+            <h2 class="keyword-title">⚡ THE KEYWORD ⚡</h2>
+            <div class="keyword-display">
+                <div class="keyword-letter" id="letter1">?</div>
+                <div class="keyword-letter" id="letter2">?</div>
+                <div class="keyword-letter" id="letter3">?</div>
+                <div class="keyword-letter" id="letter4">?</div>
+            </div>
+            <p style="text-align: center; color: #b8924a; font-size: 1.2rem; font-style: italic;">
+                Four fragments. One truth. The path reveals itself to those who solve.
+            </p>
+        </div>
+        
+        <div class="cipher-section" id="cipherSection">
+            <h2 class="cipher-title">🔐 THE FINAL CIPHER 🔐</h2>
+            <div class="cipher-text" id="cipherText">
+                ????? ????? ????? ?????
+            </div>
+            <p style="text-align: center; color: #b8924a; margin-bottom: 20px; font-size: 1.1rem;">
+                The fragments hold the key. Decode what remains hidden.
+            </p>
+            <input type="text" id="finalAnswer" class="final-input" placeholder="DECODE THE CIPHER">
+            <button class="unlock-btn" onclick="checkFinalAnswer()">UNLOCK THE TRUTH</button>
+            <div class="message" id="finalMessage"></div>
+            <div id="victoryBox" style="display: none;"></div>
+        </div>
+    </div>
+    
+    <script>
+        // Anti-cheat protection
+        let devtoolsOpen = false;
+        let antiCheatActive = false;
+        
+        // Delay activation by 2 seconds
+        setTimeout(() => {
+            antiCheatActive = true;
+        }, 2000);
+        
+        // Detect devtools by window size
+        function detectDevTools() {
+            if (!antiCheatActive) return;
+            
+            const threshold = 160;
+            const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+            const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+            
+            if (widthThreshold || heightThreshold) {
+                if (!devtoolsOpen) {
+                    devtoolsOpen = true;
+                    triggerCheatDetection();
+                }
+            }
+        }
+        
+        // Override console methods
+        const noop = () => {};
+        console.log = console.warn = console.error = console.dir = console.info = console.debug = noop;
+        
+        // Detect console access attempts
+        Object.defineProperty(console, 'log', {
+            get: function() {
+                if (antiCheatActive && !devtoolsOpen) {
+                    devtoolsOpen = true;
+                    triggerCheatDetection();
+                }
+                return noop;
+            }
+        });
+        
+        function triggerCheatDetection() {
+            document.body.innerHTML = `
+                <div style="display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #1a0f0f; color: #ff4444; font-family: 'Cinzel', serif; text-align: center; padding: 40px;">
+                    <div>
+                        <h1 style="font-size: 4rem; margin-bottom: 30px; text-shadow: 0 0 20px rgba(255, 68, 68, 0.8);">⚠️ CHEATER DETECTED ⚠️</h1>
+                        <p style="font-size: 2rem; line-height: 1.6; max-width: 800px; margin: 0 auto; color: #d4af37;">
+                            The chains sense your treachery.<br>
+                            You attempted to peer beyond the veil.<br><br>
+                            <span style="color: #8b0000;">The puzzle rejects you.</span><br><br>
+                            Close the developer tools and refresh to try again.<br>
+                            <em style="font-size: 1.5rem; color: #b8924a;">This time, solve it fairly.</em>
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Check every 500ms
+        setInterval(() => {
+            if (antiCheatActive && !devtoolsOpen) {
+                detectDevTools();
+            }
+        }, 500);
+        
+        // Prevent right-click
+        document.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            if (antiCheatActive) {
+                const msg = document.createElement('div');
+                msg.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(139,0,0,0.95);color:#d4af37;padding:30px;border:3px solid #8b6914;border-radius:15px;font-family:Cinzel;font-size:1.5rem;z-index:10000;text-align:center;';
+                msg.textContent = '⚠️ The chains resist inspection...';
+                document.body.appendChild(msg);
+                setTimeout(() => msg.remove(), 2000);
+            }
+        });
+        
+        // Prevent keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C, Ctrl+U, Cmd+Option+I, Cmd+Option+J, Cmd+Option+C
+            if (e.key === 'F12' || 
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+                (e.ctrlKey && e.key === 'U') ||
+                (e.metaKey && e.altKey && (e.key === 'I' || e.key === 'J' || e.key === 'C'))) {
+                e.preventDefault();
+                if (antiCheatActive) {
+                    const msg = document.createElement('div');
+                    msg.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(139,0,0,0.95);color:#d4af37;padding:30px;border:3px solid #8b6914;border-radius:15px;font-family:Cinzel;font-size:1.5rem;z-index:10000;text-align:center;';
+                    msg.textContent = '⚠️ The chains block your attempt...';
+                    document.body.appendChild(msg);
+                    setTimeout(() => msg.remove(), 2000);
+                }
+            }
+        });
+        
+        // Disable text selection on sensitive elements
+        document.addEventListener('selectstart', (e) => {
+            if (e.target.tagName === 'SCRIPT') {
+                e.preventDefault();
+            }
+        });
+        
+        // Chain answers: V, 5, M, T → Keyword: V5MT
+        const chainAnswers = {
+            1: 'V', // Vortigern (Flesh-Eater)
+            2: '5', // Five cursed souls in crypt
+            3: 'M', // Malachar (the Vile)
+            4: 'T'  // Twisted Wings
+        };
+        
+        let solvedChains = [false, false, false, false];
+        const KEYWORD = "V5MT";
+        
+        // Encrypted with multiple layers:
+        // 1. Original word: DEATH
+        // 2. Caesar shift +5: IJFYM
+        // 3. Reverse: MYFJI
+        // 4. Atbash cipher (A=Z, B=Y, etc): NBUQR
+        // 5. Add keyword positions as offset: V(22)5(5)M(13)T(20) = shift each letter
+        //    N+22=J(mod26), B+5=G, U+13=H, Q+20=K, R+20=N
+        // Final encrypted: JGHKN
+        const CIPHER_ENCRYPTED = "JGHKN";
+        const CIPHER_SOLUTION = "DEATH";
+        
+        // Check chain answers
+        function checkChain(chainNum) {
+            const input = document.getElementById('chain' + chainNum);
+            const status = document.getElementById('status' + chainNum);
+            const letter = document.getElementById('letter' + chainNum);
+            const value = input.value.toUpperCase();
+            
+            if (value === chainAnswers[chainNum]) {
+                input.classList.add('correct');
+                input.classList.remove('incorrect');
+                status.textContent = '✓ Correct!';
+                status.style.color = '#4CAF50';
+                solvedChains[chainNum - 1] = true;
+                
+                // Reveal letter in keyword
+                letter.textContent = value;
+                letter.classList.add('revealed');
+                
+                input.disabled = true;
+                
+                // Check if all chains solved
+                if (solvedChains.every(s => s)) {
+                    unlockCipher();
+                }
+            } else if (value.length > 0) {
+                input.classList.add('incorrect');
+                input.classList.remove('correct');
+                status.textContent = '✗ Try again';
+                status.style.color = '#ff4444';
+                setTimeout(() => {
+                    input.classList.remove('incorrect');
+                }, 500);
+            }
+        }
+        
+        // Add event listeners to chain inputs
+        for (let i = 1; i <= 4; i++) {
+            document.getElementById('chain' + i).addEventListener('input', () => checkChain(i));
+        }
+        
+        function unlockCipher() {
+            const cipherSection = document.getElementById('cipherSection');
+            const cipherText = document.getElementById('cipherText');
+            
+            setTimeout(() => {
+                cipherSection.classList.add('unlocked');
+                cipherText.textContent = CIPHER_ENCRYPTED;
+                
+                // Celebration
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.style.cssText = `position:fixed;left:${Math.random()*100}%;top:-10px;width:10px;height:10px;background:#d4af37;animation:fall ${Math.random()*2+2}s linear;z-index:1000`;
+                        document.body.appendChild(confetti);
+                        setTimeout(() => confetti.remove(), 5000);
+                    }, i * 50);
+                }
+            }, 500);
+        }
+        
+        function checkFinalAnswer() {
+            const input = document.getElementById('finalAnswer').value.toUpperCase().trim();
+            const messageEl = document.getElementById('finalMessage');
+            const victoryBox = document.getElementById('victoryBox');
+            
+            if (!solvedChains.every(s => s)) {
+                messageEl.textContent = '⚠️ Solve all four chains first!';
+                messageEl.className = 'message error';
+                return;
+            }
+            
+            if (input === CIPHER_SOLUTION) {
+                celebrate();
+                messageEl.textContent = '🎉 THE CIPHER IS BROKEN! 🎉';
+                messageEl.className = 'message success';
+                
+                victoryBox.style.display = 'block';
+                victoryBox.className = 'victory-box';
+                victoryBox.innerHTML = `
+                    <div class="victory-text">
+                        <strong style="font-size: 2rem; color: #d4af37;">DEATH</strong><br><br>
+                        You broke through the multi-layer cipher!<br><br>
+                        <strong>The Chains:</strong><br>
+                        Chain I: V (Vortigern the Flesh-Eater)<br>
+                        Chain II: 5 (Five cursed souls)<br>
+                        Chain III: M (Malachar the Vile)<br>
+                        Chain IV: T (Twisted Wings)<br><br>
+                        Keyword: <strong style="color: #8b6914;">V5MT</strong> = Positions [22, 5, 13, 20]<br><br>
+                        <strong>The Decryption (work backwards from JGHKN):</strong><br>
+                        1. Subtract keyword offsets: J-22=N, G-5=B, H-13=U, K-20=Q, N-20=R → NBUQR<br>
+                        2. Apply Atbash (A↔Z, B↔Y...): NBUQR → MYFJI<br>
+                        3. Reverse the string: MYFJI → IJFYM<br>
+                        4. Caesar shift -5: IJFYM → <strong style="color: #d4af37;">DEATH</strong><br><br>
+                        <em style="color: #b8924a;">"Death is the only truth in the cursed dungeon.<br>
+                        All paths lead here. All secrets end here."</em>
+                    </div>
+                `;
+            } else {
+                messageEl.textContent = '❌ The cipher remains locked. Decode it with the keyword.';
+                messageEl.className = 'message error';
+            }
+        }
+        
+        function celebrate() {
+            const colors = ['#d4af37', '#8b6914', '#4CAF50', '#ff6b6b'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.cssText = `position:fixed;left:${Math.random()*100}%;top:-10px;width:${Math.random()*10+5}px;height:${Math.random()*10+5}px;background:${colors[Math.floor(Math.random()*colors.length)]};animation:confetti-fall ${Math.random()*2+2}s linear;z-index:1000`;
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 30);
+            }
+        }
+        
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; }}
+            @keyframes confetti-fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; }}
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
